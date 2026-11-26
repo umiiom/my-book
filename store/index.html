@@ -130,6 +130,7 @@ const NORM={'살 빼':'살 빼기','살빼':'살 빼기','누워':'눕기','화�
 const SUF=['추출물','농축액','한 스푼'];
 const FILL=['말 못 한 피곤함','그래도 웃은 날','이름 모를 버팀'];
 function keywords(t){const found=[];THEME.forEach(th=>{for(const m of t.matchAll(new RegExp(th[0].source,'g'))){const k=(m[0] in NORM?NORM[m[0]]:m[0]).trim();if(k&&!found.some(f=>f.k===k))found.push({k,i:m.index})}});return found.sort((a,b)=>a.i-b.i).map(f=>f.k)}
+function fixTop(t){t=String(t).replace(/["'“”]/g,'').replace(/[.,!?~…]+$/,'').trim();t=t.replace(/하셨(던)?$/,'한').replace(/셨던$/,'던').replace(/셨$/,'던');t=t.replace(/([가-힣])(다|음|임)$/,(m,a,b)=>((a.charCodeAt(0)-0xAC00)%28===20?a:m));{const c=t.charCodeAt(t.length-1)-0xAC00;if(c>=0&&c<11172&&c%28===20)t+='던'}if([...t].length>16){const w=t.split(' ');while(w.length>1&&[...w.join(' ')].length>16)w.shift();t=w.join(' ')}return t}
 function splitName(n,item){n=String(n).replace(/["'“”]/g,'').trim();const w=n.split(/\s+/);const iw=String(item||'').split(/\s+/).length;const k=Math.max(1,Math.min(w.length-1,iw+1));return w.length<2?['',n]:[w.slice(0,w.length-k).join(' '),w.slice(w.length-k).join(' ')]}
 function ruleBased(t){
   const hits=THEME.map(th=>[th,(t.match(th[0])||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
@@ -154,7 +155,7 @@ function buildPrompt(text){return `너는 '수상한 편의점'의 능청스럽�
 - item: 다음 16개 중 정확히 하나만 그대로 써(음료는 고르지 마). 글의 가장 큰 사건·감정에 가장 가까운 것을 골라:
 ${ITEM_GUIDE.slice().sort(()=>Math.random()-.5).map(([k,v])=>`  · ${k}: ${v}`).join('\n')}
   '조각 케이크'는 축하할 큰 일(합격, 결혼, 출산, 승진 등)이 한 해의 중심일 때만 골라. 애매하면 케이크 말고 다른 걸 골라.
-- name_top: 상품 이름 윗줄. 손님 글 속 구체적인 디테일(습관·물건·장소·숫자)을 살린 웃기고 공감 가는 꾸밈말. "~는", "~한", "~던"처럼 뒤를 꾸미는 꼴로 끝내. 12자 이내.
+- name_top: 상품 이름 윗줄. 손님 글 속 구체적인 디테일(습관·물건·장소·숫자)을 살린 웃기고 공감 가는 꾸밈말. 반드시 반말 관형형("~한", "~던", "~는", "~ㄴ")으로 완전히 끝내서 바로 뒤에 음식 이름이 붙어도 자연스럽게. 높임말(~하셨, ~셨던)·문장형(~했다, ~했음) 금지. 12자 이내. 예: "8시 출근 실패한", "알람 다섯 번 끈", "월급날만 기다린"
 - name_food: 상품 이름 아랫줄. "OO한 ${'{item}'}" 꼴로, 맛·식감 꾸밈말 하나 + item 이름. 10자 이내.
   좋은 예: (결심만 열두 번 튀긴 / 바삭한 치킨) (야근에 푹 불은 / 얼큰한 컵라면) (월급 녹아내린 / 쌉쌀한 초코바) (나이 앞자리 곱씹는 / 따끈한 호빵)
 - line: 알바가 건네며 하는 말 앞부분. "손님의 2026년은 ~하셨군요" 형태, 1년 전체를 요약, 32자 이내. ("손님의 2026년은"은 빼고 그 뒤만 써)
@@ -189,7 +190,7 @@ async function generateWithAI(text){
   let ing=(Array.isArray(d.ingredients)?d.ingredients:[]).slice(0,3).map(x=>({name:String(x&&x.name||'').slice(0,18),pct:Math.max(1,Math.round(+x.pct||0))})).filter(x=>x.name);
   const sum=ing.reduce((a,x)=>a+x.pct,0);if(ing.length&&sum!==100){ing.forEach(x=>x.pct=Math.max(1,Math.round(x.pct*100/sum)));ing[0].pct+=100-ing.reduce((a,x)=>a+x.pct,0)}
   const tz={};['단맛','짠맛','매운맛','씁쓸함'].forEach(k=>tz[k]=Math.max(0,Math.min(5,Math.round(+(d.taste||{})[k]||0))));
-  return {item:it,name:(top+' '+food).replace(/["'“”]/g,'').trim(),top:top.replace(/["'“”]/g,'').slice(0,16),food:food.replace(/["'“”]/g,'').slice(0,14),line:String(d.line||'').replace(/^손님의\s*2026년은\s*/,'').slice(0,44),intro:String(d.intro||'').slice(0,26),ingredients:ing.length?ing:ruleBased(text).ingredients,taste:tz,note:String(d.note||'').slice(0,150),gift:String(d.gift||'먹고 힘내세요!').slice(0,40)};
+  return {item:it,name:(top+' '+food).replace(/["'“”]/g,'').trim(),top:fixTop(top),food:food.replace(/["'“”]/g,'').slice(0,14),line:String(d.line||'').replace(/^손님의\s*2026년은\s*/,'').slice(0,44),intro:String(d.intro||'').slice(0,26),ingredients:ing.length?ing:ruleBased(text).ingredients,taste:tz,note:String(d.note||'').slice(0,150),gift:String(d.gift||'먹고 힘내세요!').slice(0,40)};
 }
 async function generate(text){
   let r=null;
