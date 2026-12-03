@@ -246,7 +246,7 @@ function talkHTML(){const n=[...S.text].length;return `<main class="scr">${TOP()
   <div class="card" style="display:flex;flex-direction:column;gap:10px">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><label for="t" style="font-size:15px;font-weight:900">손님의 2026년</label><span id="cnt" style="font-size:12px;color:${n>=500?'#C2255C':'#7A7468'}">${n} / 500</span></div>
     <textarea id="t" maxlength="500" placeholder="예) ${esc(EXAMPLE)}">${esc(S.text)}</textarea>
-    <label for="n" class="sr">손님 이름</label><input id="n" class="inp" maxlength="10" value="${esc(S.name)}" placeholder="이름 (비워두면 알바가 대충 불러요)">
+    <label for="n" class="sr">손님 이름</label><input id="n" class="inp" maxlength="10" value="${esc(S.name)}" placeholder="이름 (비워 두면 알바가 별명을 붙여 드려요)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:11px;color:#7A7468">작성한 글은 AI 처리를 위해 외부로 전송돼요</span>
       <button data-act="example" style="flex:none;border:0;background:none;padding:4px 0;font-size:12px;font-weight:800;color:var(--pink2)">예시로 채우기</button></div></div>
   <div class="actions"><button id="go" class="btn" data-act="make" ${n<10?'disabled':''}>털어놓기</button>
@@ -316,7 +316,7 @@ function render(){
 async function go(s){S.screen=s;S.sheet=null;render();scrollTo(0,0);await ready;enter(s)}
 const GIFT_ITEMS=r=>[{k:r.item,x:6,y:40},{k:'bottle_lemon',x:34,y:34},{k:'bottle_peach',x:48,y:34}];
 const giftMsg=r=>{let g=String(r.gift||'').replace(/[^.!?~]*(1\+1|링티제로)[^.!?~]*[.!?~]*\s*/g,'').trim();if(!/힘내세요/.test(g))g=(g?g+' ':'')+'먹고 힘내세요!';return g};
-const GIFT_LINE=r=>`아, 손님! 이것도 드세요.\n링티제로 지금 1+1이에요. ${giftMsg(r)}`;
+const GIFT_LINE=r=>`아, 손님! 아까 가져오신 링티제로,\n지금 1+1이에요. 하나 더 챙겨 드릴게요. ${giftMsg(r)}`;
 function enter(s){
   const r=S.result;
   if(s==='talk'){runScene((c,t)=>{drawScene(c,{alba:Math.floor(t/450)%4===1?'alba_talk':'alba'});return t<4000});typeTo('어서 오세요, 손님.\n올해는 어떤 한 해였어요? 편하게 털어놔요.')}
@@ -381,7 +381,7 @@ function drawReceipt(){const [c,x]=base();const r=S.result;
   x.font='500 26px Pretendard, sans-serif';x.fillStyle='#5A5266';const ing='원재료명: '+r.ingredients.map(i=>`${i.name} ${i.pct}%`).join(', ');wrap(x,ing,W-80).slice(0,2).forEach(l=>{x.fillText(l,X+40,y);y+=38});
   y+=8;x.setLineDash([10,8]);x.strokeStyle='#ADB5BD';x.lineWidth=3;x.beginPath();x.moveTo(X+40,y);x.lineTo(X+W-40,y);x.stroke();x.setLineDash([]);y+=58;
   x.fillStyle='#1B1726';x.font='900 40px Pretendard, sans-serif';x.fillText('합계',X+40,y);x.textAlign='right';x.fillText('2026년',X+W-40,y);x.textAlign='left';y+=66;
-  x.font='500 30px Pretendard, sans-serif';x.fillStyle='#5A5266';wrap(x,`알바: 링티제로 지금 1+1이에요. ${giftMsg(r)}`,W-80).slice(0,2).forEach(l=>{x.fillText(l,X+40,y);y+=46});
+  x.font='500 30px Pretendard, sans-serif';x.fillStyle='#5A5266';wrap(x,`알바: 아까 가져오신 링티제로, 지금 1+1이에요. ${giftMsg(r)}`,W-80).slice(0,2).forEach(l=>{x.fillText(l,X+40,y);y+=46});
   x.fillStyle='#fff';zig(x,X,Y+RH,W);foot(x);return c}
 const blob=c=>new Promise(res=>c.toBlob(res,'image/png'));
 let pending=[];
