@@ -74,6 +74,11 @@ textarea::placeholder,.inp::placeholder{color:#A39D90}
 .bx.on{background:var(--pink)}
 .pn{padding:14px 16px 16px;background:#ECE7DA}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.story{margin:16px 24px 0;display:flex;flex-direction:column;gap:8px}
+.story .ln{margin:0;font-size:14.5px;line-height:1.6;color:var(--mute);word-break:keep-all;animation:lnIn .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d)*1.1s + .3s)}
+.story .q{margin-top:2px;font-size:29px;font-weight:900;line-height:1.25;letter-spacing:-.045em;color:#fff}
+@keyframes lnIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.story .ln{animation:none}}
 </style>
 </head>
 <body>
@@ -225,10 +230,14 @@ const ICON={back:'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 20
  save:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>'};
 const TOP=(back=true)=>`<header class="top"><img class="logo" src="${LOGO}" alt="링티">${back?`<button class="iconb" data-go="main" aria-label="처음으로">${ICON.back}</button>`:''}</header>`;
 function mainHTML(){return `<main class="scr">${TOP(false)}
-  <div class="frame" style="margin-top:6px;border-radius:28px"><img src="${SPR.ext}" alt="밤거리에 불 켜진 수상한 편의점"></div>
-  <h1 style="margin:30px 24px 0;font-size:34px;font-weight:900;line-height:1.2;letter-spacing:-.045em">수상한 편의점에<br>도착했어요</h1>
-  <p style="margin:12px 24px 0;font-size:16px;line-height:1.6;color:var(--mute)">카운터의 알바에게 올해 이야기를 해 주세요.<br>딱 맞는 물건을 하나 골라 줄 거예요.</p>
-  <div class="actions"><button class="btn" data-act="start">들어가기</button><button class="sub" data-act="invite">친구에게 알려주기</button></div></main>`}
+  <div class="frame" style="margin-top:0;border-radius:28px"><img src="${SPR.ext}" alt="밤거리에 불 켜진 수상한 편의점"></div>
+  <div class="story">
+    <p class="ln" style="--d:0">올 한 해도 열심히 달렸다.<br>벌써 연말이네.</p>
+    <p class="ln" style="--d:1">어두운 길 끝에 불 켜진 편의점 하나.<br>갑자기 목이 깔깔하게 마른 게 생각난다.<br>링티제로라도 한 병 사 가야지.</p>
+    <p class="ln" style="--d:2">링티제로를 들고 계산대로 가던 찰나,<br>알바가 내 얼굴을 빤히 쳐다본다.</p>
+    <p class="ln q" style="--d:3">“손님, 올해는<br>어떠셨어요?”</p>
+  </div>
+  <div class="actions" style="padding-top:14px"><button class="btn" data-act="start">올해 이야기 들려주기</button><button class="sub" data-act="invite">친구에게 알려주기</button></div></main>`}
 function talkHTML(){const n=[...S.text].length;return `<main class="scr">${TOP()}${SCENE()}${CHAT()}
   <div class="card" style="display:flex;flex-direction:column;gap:10px">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><label for="t" style="font-size:15px;font-weight:900">손님의 2026년</label><span id="cnt" style="font-size:12px;color:${n>=500?'#C2255C':'#7A7468'}">${n} / 500</span></div>
