@@ -83,13 +83,11 @@ textarea::placeholder,.inp::placeholder{color:#A39D90}
 .hero .sign{position:absolute;left:calc(22/128*100%);width:calc(85/128*100%);top:calc(42/128*100%);height:calc(13/128*100%);background:#1B1533;display:flex;align-items:center;justify-content:center;font-size:8.4cqw;line-height:1;letter-spacing:.06em;color:#FFE8F1;text-shadow:0 0 1.2cqw rgba(240,101,149,.9),0 0 3cqw rgba(240,101,149,.45);-webkit-font-smoothing:antialiased;white-space:nowrap}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--night));pointer-events:none}
 .hero .top{position:absolute;top:0;left:0;right:0;z-index:1;background:linear-gradient(rgba(0,0,0,.45),transparent)}
-.hero .stage{animation:stroll 3.4s cubic-bezier(.3,.15,.25,1) both}
+.hero .stage{animation:stroll 3.4s cubic-bezier(.25,.4,.3,1) both;will-change:transform}
 @keyframes stroll{from{transform:translate(-22%,-55%)}to{transform:translate(-66.6667%,-55%)}}
-.hero .walk{animation:bob .4s ease-in-out 8 alternate}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.1%)}}
 .hero .sign .flk{animation:neon 2.2s linear 2.8s both}
 @keyframes neon{0%,8%{color:#4A3A55;text-shadow:none}9%{color:#FFE8F1;text-shadow:0 0 1.2cqw rgba(240,101,149,.9)}11%,22%{color:#4A3A55;text-shadow:none}23%{color:#FFE8F1;text-shadow:0 0 1.2cqw rgba(240,101,149,.9)}25%{color:#7A5A6A;text-shadow:none}27%,40%{color:#4A3A55;text-shadow:none}41%,44%{color:#FFE8F1;text-shadow:0 0 1.2cqw rgba(240,101,149,.9)}45%,50%{color:#4A3A55;text-shadow:none}52%{color:#FFE8F1;text-shadow:0 0 1.2cqw rgba(240,101,149,.9),0 0 3cqw rgba(240,101,149,.45)}54%{color:#9A7080;text-shadow:none}56%,100%{color:#FFE8F1;text-shadow:0 0 1.2cqw rgba(240,101,149,.9),0 0 3cqw rgba(240,101,149,.45)}}
-@media (prefers-reduced-motion:reduce){.hero .sign .flk,.hero .stage,.hero .walk{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero .sign .flk,.hero .stage}
 .story{margin:8px 28px 0;display:flex;flex-direction:column;gap:18px}
 .story .ln{margin:0;font-size:15.5px;line-height:1.75;color:var(--mute);word-break:keep-all;animation:lnIn .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d)*1.55s + .3s)}
 .story .q{margin-top:6px;font-size:32px;font-weight:900;line-height:1.25;letter-spacing:-.045em;color:#fff}
