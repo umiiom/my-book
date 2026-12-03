@@ -74,7 +74,11 @@ textarea::placeholder,.inp::placeholder{color:#A39D90}
 .bx.on{background:var(--pink)}
 .pn{padding:14px 16px 16px;background:#ECE7DA}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.story{margin:26px 28px 0;display:flex;flex-direction:column;gap:18px}
+.hero{position:relative;flex:none;height:330px;overflow:hidden;background:#000}
+.hero>img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block;image-rendering:pixelated}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--night));pointer-events:none}
+.hero .top{position:absolute;top:0;left:0;right:0;z-index:1;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.story{margin:8px 28px 0;display:flex;flex-direction:column;gap:18px}
 .story .ln{margin:0;font-size:15.5px;line-height:1.75;color:var(--mute);word-break:keep-all;animation:lnIn .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d)*1.4s + .4s)}
 .story .q{margin-top:6px;font-size:32px;font-weight:900;line-height:1.25;letter-spacing:-.045em;color:#fff}
 @keyframes lnIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -229,8 +233,8 @@ const ICON={back:'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 20
  share:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3M6 7l4-4 4 4M4 12v4h12v-4"/></svg>',
  save:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>'};
 const TOP=(back=true)=>`<header class="top"><img class="logo" src="${LOGO}" alt="링티">${back?`<button class="iconb" data-go="main" aria-label="처음으로">${ICON.back}</button>`:''}</header>`;
-function mainHTML(){return `<main class="scr">${TOP(false)}
-  <div class="frame" style="margin:4px 64px 0;border-radius:22px"><img src="${SPR.ext}" alt="밤거리에 불 켜진 수상한 편의점"></div>
+function mainHTML(){return `<main class="scr">
+  <div class="hero"><img src="${SPR.ext}" alt="밤거리에 불 켜진 수상한 편의점">${TOP(false)}</div>
   <div class="story">
     <p class="ln" style="--d:0">올 한 해도 열심히 달렸다.<br>벌써 연말이네.</p>
     <p class="ln" style="--d:1">어두운 길 끝에 불 켜진 편의점 하나.<br>갑자기 목이 깔깔하게 마른 게 생각난다.<br>링티제로라도 한 병 사 가야지.</p>
